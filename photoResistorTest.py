@@ -55,10 +55,10 @@ while True:
         cv2.destroyAllWindows()
         
         #################  check if there is any match in all of images in the dataset  #######################
-        image1 = r'images/Wenger_01.jpg'
+        image1 = r'images/center_face.jpg'
         files = {'file': open(image1, 'rb')}
 
-        res = requests.post("http://facenet-iot-env7.eba-mvdwuhhv.us-west-1.elasticbeanstalk.com///verify_face", files=files)
+        res = requests.post("http://facenet-iot-env7.eba-mvdwuhhv.us-west-1.elasticbeanstalk.com//verify_face", files=files)
         if res.status_code == 200:
             print(res.content)
         else:
