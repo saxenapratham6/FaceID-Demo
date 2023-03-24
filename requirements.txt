@@ -1,0 +1,9 @@
+numpy
+pandas
+seaborn
+matplotlib
+pyqt5
+opencv
+tensorflow
+keras
+mtcnn
