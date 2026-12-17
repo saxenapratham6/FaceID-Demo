@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FaceID Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark"><span></span></div>
+      <div>
+        <h1>FaceID Studio</h1>
+        <p>Enroll a face, store its embedding, identify it live.</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip"><i class="dot" id="live-dot"></i><b id="live-label">connecting</b></span>
+      <span class="chip">model <b id="stat-embedder">…</b></span>
+      <span class="chip"><b id="stat-dim">…</b> dims</span>
+      <span class="chip"><b id="stat-people">0</b> people · <b id="stat-samples">0</b> samples</span>
+      <span class="chip">match at <b id="stat-threshold">…</b></span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card scanner">
+      <div class="card-head">
+        <h2>Scanner</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-mode="identify" role="tab">Identify</button>
+          <button class="tab" data-mode="enroll" role="tab">Enroll</button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <img id="still" alt="" hidden />
+        <canvas id="overlay"></canvas>
+        <div class="reticle"><i></i><i></i><i></i><i></i></div>
+        <div class="ring"></div>
+        <div class="sweep"></div>
+        <div class="empty" id="stage-empty">
+          <div class="face-glyph"></div>
+          <p>Start the camera or drop in a photo</p>
+        </div>
+      </div>
+
+      <div class="controls" id="identify-controls">
+        <button class="btn" id="btn-camera">Start camera</button>
+        <button class="btn primary" id="btn-scan">Scan face</button>
+        <label class="btn ghost">Upload photo<input type="file" id="file-identify" accept="image/*" hidden /></label>
+        <label class="toggle"><input type="checkbox" id="auto-scan" /><span></span>Auto-scan</label>
+      </div>
+
+      <div class="controls enroll" id="enroll-controls" hidden>
+        <input id="enroll-name" placeholder="Name" maxlength="60" autocomplete="off" />
+        <button class="btn" id="btn-capture">Capture</button>
+        <label class="btn ghost">Add photos<input type="file" id="file-enroll" accept="image/*" multiple hidden /></label>
+        <button class="btn primary" id="btn-save">Save person</button>
+        <div class="shots" id="shots"></div>
+        <p class="hint">Three or more shots from slightly different angles give the steadiest matches.</p>
+      </div>
+    </section>
+
+    <section class="card result" id="result">
+      <div class="card-head"><h2>Identification</h2><span class="muted" id="result-meta">waiting for a face</span></div>
+      <div class="verdict">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120">
+            <circle class="track" cx="60" cy="60" r="52" />
+            <circle class="meter" id="gauge-meter" cx="60" cy="60" r="52" />
+            <line class="tick" id="gauge-tick" x1="60" y1="2" x2="60" y2="14" />
+          </svg>
+          <div class="gauge-label"><b id="gauge-value">0</b><span>similarity</span></div>
+        </div>
+        <div class="who">
+          <span class="badge" id="badge">Ready</span>
+          <h3 id="who-name">No scan yet</h3>
+          <p class="muted" id="who-sub">The closest stored face and how close it is.</p>
+        </div>
+      </div>
+      <ol class="ranking" id="ranking"></ol>
+      <div class="barcode-wrap">
+        <span class="muted">This face's embedding</span>
+        <div class="barcode" id="query-barcode"></div>
+      </div>
+    </section>
+
+    <section class="card mapcard">
+      <div class="card-head"><h2>Embedding space</h2><span class="muted">every stored face, flattened to 2D</span></div>
+      <canvas id="map"></canvas>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="card feed">
+      <div class="card-head"><h2>Live feed</h2><span class="muted">from every open browser</span></div>
+      <ul id="feed"></ul>
+    </section>
+
+    <section class="card people">
+      <div class="card-head"><h2>People</h2><span class="muted" id="people-meta"></span></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
